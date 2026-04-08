@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Écho">
+    <meta name="theme-color" content="#F2EDE6">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjRjJFRGU2Ii8+CiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjAiIGZpbGw9IiMzRDZCNUUiLz4KICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSI0MCIgZmlsbD0iI0YyRURFNiIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjIwIiBmaWxsPSIjM0Q2QjVFIi8+Cjwvc3ZnPg==">
+    <title>Écho — Ton aide fait écho</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --stone: #F2EDE6;
+            --warm: #E8DDD0;
+            --sand: #C9B99A;
+            --terra: #8C6B4A;
+            --ink: #1E1A16;
+            --forest: #3D6B5E;
+            --forest2: rgba(61, 107, 94, .12);
+            --forest3: rgba(61, 107, 94, .06);
+            --amber: #C4843A;
+            --amber2: rgba(196, 132, 58, .12);
+            --white: #FDFAF6;
+            --serif: 'DM Serif Display', Georgia, serif;
+            --sans: 'DM Sans', sans-serif;
+            --r-sm: 10px;
+            --r-md: 16px;
+            --r-lg: 20px;
+            --r-xl: 28px;
+            --nav-h: 72px;
+            --header-h: 60px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: var(--stone);
+            font-family: var(--sans);
+            font-weight: 300;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══════════════════════════════
+   SPLASH SCREEN
+═══════════════════════════════ */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--stone);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        #splash.hide {
+            animation: splashFade .5s ease forwards;
+            animation-delay: .1s;
+            pointer-events: none;
+        }
+
+        @keyframes splashFade {
+            to {
+                opacity: 0;
+                transform: scale(1.02);
+            }
+        }
+
+        .splash-logo {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 160px;
+        }
+
+        .splash-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--forest);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 2;
+            animation: dotPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .splash-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid var(--forest);
+            animation: ringExpand 3.2s ease-out infinite;
+        }
+
+        .splash-ring:nth-child(2) {
+            width: 36px;
+            height: 36px;
+            animation-delay: 0s;
+        }
+
+        .splash-ring:nth-child(3) {
+            width: 72px;
+            height: 72px;
+            animation-delay: .5s;
+        }
+
+        .splash-ring:nth-child(4) {
+            width: 112px;
+            height: 112px;
+            animation-delay: 1s;
+        }
+
+        .splash-ring:nth-child(5) {
+            width: 155px;
+            height: 155px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes ringExpand {
+            0% {
+                opacity: 0;
+                transform: scale(.3);
+            }
+
+            20% {
+                opacity: .8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+
+        .splash-title {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 42px;
+            color: var(--ink);
+            margin-top: 24px;
+            letter-spacing: -.02em;
+            opacity: 0;
+            animation: titleAppear .8s ease forwards;
+            animation-delay: 1.2s;
+        }
+
+        .splash-title span {
+            color: var(--forest);
+        }
+
+        .splash-tagline {
+            font-size: 11px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-top: 8px;
+            opacity: 0;
+            animation: titleAppear .6s ease forwards;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes titleAppear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ═══════════════════════════════
+   APP SHELL
+═══════════════════════════════ */
+        #app {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            max-width: 430px;
+            /* iPhone 14 width */
+            margin: 0 auto;
+            background: var(--stone);
+            overflow: hidden;
+            box-shadow: 0 0 80px rgba(0, 0, 0, .12);
+        }
+
+        /* Desktop centering visual */
+        @media (min-width: 500px) {
+            body {
+                background: #D4CFC8;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(0, 0, 0, .015) 40px, rgba(0, 0, 0, .015) 41px);
+            }
+        }
+
+        /* ═══════════════════════════════
+   HEADER
+═══════════════════════════════ */
+        .header {
+            height: var(--header-h);
+            background: var(--stone);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(201, 185, 154, .3);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--forest);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .logo-icon .r1 {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.2px solid var(--forest);
+            opacity: .7;
+        }
+
+        .logo-icon .r2 {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--forest);
+            opacity: .35;
+        }
+
+        .logo-icon .r3 {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: .8px solid var(--forest);
+            opacity: .15;
+        }
+
+        .logo-name {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 22px;
+            color: var(--ink);
+            letter-spacing: -.02em;
+        }
+
+        .header-waves {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--forest2);
+            padding: 6px 12px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .header-waves:hover {
+            background: rgba(61, 107, 94, .2);
+        }
+
+        .header-waves-icon {
+            width: 14px;
+            height: 14px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-waves-icon .d {
+            width: 4px;
+            height: 4px;
+            background: var(--forest);
+            border-radius: 50%;
+        }
+
+        .header-waves-icon .w1,
+        .header-waves-icon .w2 {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--forest);
+        }
+
+        .header-waves-icon .w1 {
+            width: 8px;
+            height: 8px;
+            opacity: .6;
+        }
+
+        .header-waves-icon .w2 {
+            width: 13px;
+            height: 13px;
+            opacity: .3;
+        }
+
+        .header-waves-count {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        /* ═══════════════════════════════
+   SCREENS
+═══════════════════════════════ */
+        .screens {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: calc(var(--nav-h) + 16px);
+            opacity: 0;
+            transform: translateX(20px);
+            pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .screen-pad {
+            padding: 16px 20px;
+        }
+
+        /* ═══════════════════════════════
+   NAV BAR
+═══════════════════════════════ */
+        .navbar {
+            height: var(--nav-h);
+            background: var(--white);
+            border-top: 1px solid rgba(201, 185, 154, .3);
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            padding-bottom: var(--safe-bottom);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: transform .15s ease;
+        }
+
+        .nav-item:active {
+            transform: scale(.9);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--sand);
+            letter-spacing: .03em;
+            transition: color .2s;
+        }
+
+        .nav-item.active .nav-label {
+            color: var(--forest);
+            font-weight: 500;
+        }
+
+        /* Nav publish button */
+        .nav-publish {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0;
+            margin-top: -16px;
+        }
+
+        .nav-publish-btn {
+            width: 52px;
+            height: 52px;
+            background: var(--forest);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(61, 107, 94, .35);
+            transition: transform .15s ease, box-shadow .15s;
+        }
+
+        .nav-publish-btn:active {
+            transform: scale(.92);
+            box-shadow: 0 2px 8px rgba(61, 107, 94, .3);
+        }
+
+        .nav-publish svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-publish .nav-label {
+            color: var(--forest);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* SVG icons */
+        svg.nav-svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--sand);
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke .2s;
+        }
+
+        .nav-item.active svg.nav-svg {
+            stroke: var(--forest);
+        }
+
+        /* ═══════════════════════════════
+   SCREEN 1 — FIL
+═══════════════════════════════ */
+        .search-bar {
+            background: var(--white);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            padding: 11px 16px;
+            gap: 10px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(201, 185, 154, .3);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--sand);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            flex-shrink: 0;
+            padding: 7px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 400;
+            background: var(--warm);
+            color: var(--terra);
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .filter-pill.active {
+            background: var(--forest);
+            color: var(--stone);
+            font-weight: 500;
+        }
+
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .demand-card {
+            background: var(--warm);
+            border-radius: var(--r-lg);
+            padding: 18px;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .15s;
+            border: 1px solid rgba(201, 185, 154, .2);
+        }
+
+        .demand-card:active {
+            transform: scale(.98);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cat-tag {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .06em;
+            background: var(--forest2);
+            color: var(--forest);
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .waves-badge {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--forest);
+            background: var(--forest2);
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .card-title {
+            font-family: var(--serif);
+            font-size: 17px;
+            color: var(--ink);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--terra);
+            line-height: 1.5;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avatar {
+            border-radius: 50%;
+            background: var(--sand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .avatar-sm {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+        }
+
+        .avatar-md {
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+        }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            font-size: 30px;
+        }
+
+        .card-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-user-name {
+            font-size: 12px;
+            color: var(--sand);
+            font-weight: 400;
+        }
+
+        .card-user-city {
+            font-size: 11px;
+            color: var(--sand);
+            opacity: .7;
+        }
+
+        .btn-help {
+            background: var(--forest);
+            color: var(--stone);
+            border: none;
+            border-radius: 100px;
+            padding: 8px 16px;
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+        }
+
+        .btn-help:active {
+            transform: scale(.95);
+        }
+
+        /* ═══════════════════════════════
+   SCREEN 2 — DETAIL
+═══════════════════════════════ */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            color: var(--forest);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--forest);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .detail-header {
+            margin-bottom: 24px;
+        }
+
+        .detail-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .detail-title {
+            font-family: var(--serif);
+            font-size: 26px;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .detail-desc {
+            font-size: 15px;
+            color: var(--terra);
+            line-height: 1.7;
+        }
+
+        .detail-block {
+            background: var(--warm);
+            border-radius: var(--r-md);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .detail-block-title {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-bottom: 12px;
+        }
+
+        .detail-user-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .detail-user-info {
+            flex: 1;
+        }
+
+        .detail-user-name {
+            font-family: var(--serif);
+            font-size: 18px;
+            color: var(--ink);
+            font-style: italic;
+        }
+
+        .badge-reliable {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--forest2);
+            color: var(--forest);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 100px;
+            margin-top: 4px;
+        }
+
+        .detail-missions {
+            font-size: 12px;
+            color: var(--sand);
+            margin-top: 4px;
+        }
+
+        .detail-info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(201, 185, 154, .2);
+        }
+
+        .detail-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-info-row svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--sand);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            flex-shrink: 0;
+        }
+
+        .detail-info-row span {
+            font-size: 14px;
+            color: var(--terra);
+        }
+
+        .btn-primary-full {
+            position: sticky;
+            bottom: 88px;
+            width: 100%;
+            background: var(--forest);
+            color: var(--stone);
+            border: none;
+            border-radius: var(--r-md);
+            padding: 18px;
+            font-family: var(--sans);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background .2s, transform .15s;
+            box-shadow: 0 4px 20px rgba(61, 107, 94, .3);
+        }
+
+        .btn-primary-full:active {
+            transform: scale(.98);
+        }
+
+        /* ═══════════════════════════════
+   SCREEN 3 — PUBLIER
+═══════════════════════════════ */
+        .publish-choices {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .publish-choice {
+            flex: 1;
+            padding: 20px 16px;
+            border-radius: var(--r-lg);
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .publish-choice.demand {
+            background: var(--warm);
+        }
+
+        .publish-choice.offer {
+            background: var(--forest2);
+            border-color: transparent;
+        }
+
+        .publish-choice.active {
+            border-color: var(--forest);
+        }
+
+        .publish-choice svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--forest);
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .publish-choice-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .publish-choice-sub {
+            font-size: 11px;
+            color: var(--terra);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--warm);
+            border: 1px solid rgba(201, 185, 154, .3);
+            border-radius: var(--r-md);
+            padding: 14px 16px;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--ink);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--forest);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--sand);
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .form-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--warm);
+            border-radius: var(--r-md);
+            padding: 10px 16px;
+            border: 1px solid rgba(201, 185, 154, .3);
+        }
+
+        .stepper-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--forest);
+            color: var(--stone);
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .15s;
+        }
+
+        .stepper-btn:active {
+            transform: scale(.9);
+        }
+
+        .stepper-val {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        .stepper-unit {
+            font-size: 12px;
+            color: var(--sand);
+        }
+
+        /* ═══════════════════════════════
+   SCREEN 4 — MISSIONS
+═══════════════════════════════ */
+        .sub-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--warm);
+            border-radius: 100px;
+            padding: 4px;
+        }
+
+        .sub-tab {
+            flex: 1;
+            text-align: center;
+            padding: 9px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--sand);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .sub-tab.active {
+            background: var(--stone);
+            color: var(--ink);
+            font-weight: 500;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+        }
+
+        .mission-card {
+            background: var(--warm);
+            border-radius: var(--r-lg);
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(201, 185, 154, .2);
+        }
+
+        .mission-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .mission-title {
+            font-family: var(--serif);
+            font-size: 16px;
+            color: var(--ink);
+            line-height: 1.3;
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .status-pill {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: rgba(201, 185, 154, .3);
+            color: var(--terra);
+        }
+
+        .status-ongoing {
+            background: var(--amber2);
+            color: var(--amber);
+        }
+
+        .status-done {
+            background: var(--forest2);
+            color: var(--forest);
+        }
+
+        .status-dispute {
+            background: rgba(140, 107, 74, .15);
+            color: var(--terra);
+        }
+
+        .mission-meta {
+            font-size: 12px;
+            color: var(--sand);
+            margin-bottom: 10px;
+        }
+
+        .btn-validate {
+            width: 100%;
+            background: var(--forest);
+            color: var(--stone);
+            border: none;
+            border-radius: var(--r-sm);
+            padding: 12px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .2s;
+            margin-top: 4px;
+        }
+
+        /* ═══════════════════════════════
+   SCREEN 5 — PROFIL
+═══════════════════════════════ */
+        .profile-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 20px 20px;
+            text-align: center;
+        }
+
+        .profile-name {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 26px;
+            color: var(--ink);
+            margin-top: 14px;
+        }
+
+        .profile-city {
+            font-size: 13px;
+            color: var(--sand);
+            margin-top: 4px;
+        }
+
+        .waves-block {
+            background: var(--warm);
+            border-radius: var(--r-lg);
+            padding: 18px 20px;
+            margin: 0 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .waves-block-icon {
+            width: 44px;
+            height: 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .waves-block-icon .d {
+            width: 8px;
+            height: 8px;
+            background: var(--forest);
+            border-radius: 50%;
+        }
+
+        .waves-block-icon .w {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--forest);
+        }
+
+        .waves-block-icon .w1 {
+            width: 18px;
+            height: 18px;
+            opacity: .5;
+        }
+
+        .waves-block-icon .w2 {
+            width: 30px;
+            height: 30px;
+            opacity: .25;
+        }
+
+        .waves-block-icon .w3 {
+            width: 42px;
+            height: 42px;
+            opacity: .12;
+        }
+
+        .waves-main {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        .waves-sub {
+            font-size: 12px;
+            color: var(--sand);
+            margin-top: 2px;
+        }
+
+        .profile-section {
+            padding: 0 20px 16px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-bottom: 12px;
+        }
+
+        .pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-pill {
+            background: var(--forest2);
+            color: var(--forest);
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-weight: 400;
+        }
+
+        .need-pill {
+            background: rgba(140, 107, 74, .12);
+            color: var(--terra);
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-weight: 400;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            background: var(--warm);
+            border-radius: var(--r-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .history-dot.plus {
+            background: var(--forest);
+        }
+
+        .history-dot.minus {
+            background: var(--terra);
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-title {
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .history-date {
+            font-size: 11px;
+            color: var(--sand);
+            margin-top: 2px;
+        }
+
+        .history-val {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .history-val.plus {
+            color: var(--forest);
+        }
+
+        .history-val.minus {
+            color: var(--terra);
+        }
+
+        .btn-ghost-full {
+            width: calc(100% - 40px);
+            margin: 8px 20px 0;
+            background: transparent;
+            color: var(--sand);
+            border: 1.5px solid rgba(201, 185, 154, .4);
+            border-radius: var(--r-md);
+            padding: 14px;
+            font-family: var(--sans);
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color .2s;
+        }
+
+        .btn-ghost-full:hover {
+            border-color: var(--sand);
+        }
+
+        /* ═══════════════════════════════
+   VALIDATION OVERLAY
+═══════════════════════════════ */
+        #validate-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(242, 237, 230, .92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+
+        #validate-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .validate-rings {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .validate-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid var(--forest);
+            animation: validateRing 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        .validate-ring:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .validate-ring:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            animation-delay: .2s;
+        }
+
+        .validate-ring:nth-child(3) {
+            width: 85px;
+            height: 85px;
+            animation-delay: .4s;
+        }
+
+        .validate-ring:nth-child(4) {
+            width: 118px;
+            height: 118px;
+            animation-delay: .6s;
+        }
+
+        @keyframes validateRing {
+            0% {
+                opacity: .9;
+                transform: scale(.2);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+
+        .validate-center {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--forest);
+            border-radius: 50%;
+        }
+
+        .validate-text {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 22px;
+            color: var(--ink);
+        }
+
+        .validate-sub {
+            font-size: 13px;
+            color: var(--forest);
+            margin-top: 8px;
+            font-weight: 500;
+            white-space: pre-wrap;
+            text-align: center;
+        }
+
+        /* ═══════════════════════════════
+   SECTION TITLES
+═══════════════════════════════ */
+        .screen-title {
+            font-family: var(--serif);
+            font-size: 24px;
+            color: var(--ink);
+            margin-bottom: 20px;
+            letter-spacing: -.01em;
+        }
+
+        .screen-title em {
+            font-style: italic;
+            color: var(--forest);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px 20px;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .empty-icon {
+            width: 48px;
+            height: 48px;
+            opacity: .3;
+        }
+
+        .empty-text {
+            font-size: 15px;
+            color: var(--sand);
+        }
+
+        /* ═══════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════ */
+        .style-title {
+            font-family: var(--serif);
+            font-size: 22px;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .about-section {
+            display: none;
+        }
+
+        .about-section.active {
+            display: block;
+        }
+
+        .about-content {
+            display: none;
+            margin-top: 16px;
+            font-size: 15px;
+            color: var(--terra);
+            line-height: 1.6;
+        }
+
+        .about-content.active {
+            display: block;
+        }
+
+        .sub-sub-tabs {
+            margin-top: 16px;
+        }
+    </style>
+    </style>
+</head>
+
+<body>
+
+    <!-- SPLASH -->
+    <div id="splash">
+        <div class="splash-logo">
+            <div class="splash-ring"></div>
+            <div class="splash-ring"></div>
+            <div class="splash-ring"></div>
+            <div class="splash-ring"></div>
+            <div class="splash-dot"></div>
+        </div>
+        <div class="splash-title">É<span>c</span>ho</div>
+        <div class="splash-tagline">Ton aide fait écho</div>
+    </div>
+
+    <!-- VALIDATION OVERLAY -->
+    <div id="validate-overlay">
+        <div class="validate-rings">
+            <div class="validate-ring"></div>
+            <div class="validate-ring"></div>
+            <div class="validate-ring"></div>
+            <div class="validate-ring"></div>
+            <div class="validate-center"></div>
+        </div>
+        <div class="validate-text">Mission validée</div>
+        <div class="validate-sub" id="validate-msg">+3 ondes reçues</div>
+    </div>
+
+    <!-- APP -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-logo" onclick="navigate('fil')">
+                <div class="logo-icon">
+                    <div class="dot"></div>
+                    <div class="r1"></div>
+                    <div class="r2"></div>
+                    <div class="r3"></div>
+                </div>
+                <div class="logo-name">Écho</div>
+            </div>
+            <div class="header-waves" onclick="showWalletInfo()">
+                <div class="header-waves-icon">
+                    <div class="d"></div>
+                    <div class="w1"></div>
+                    <div class="w2"></div>
+                </div>
+                <span class="header-waves-count" id="waves-count">12 ondes</span>
+            </div>
+        </header>
+
+        <!-- SCREENS -->
+        <div class="screens">
+
+            <!-- SCREEN: FIL -->
+            <div class="screen active" id="screen-fil">
+                <div class="screen-pad">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Rechercher une compétence..." id="search-input"
+                            oninput="filterCards()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9B99A" stroke-width="1.5"
+                            stroke-linecap="round">
+                            <circle cx="7" cy="7" r="4.5" />
+                            <line x1="10.5" y1="10.5" x2="14" y2="14" />
+                        </svg>
+                    </div>
+                    <div class="filters" id="filters">
+                        <div class="filter-pill active" onclick="setFilter('Tous', this)">Tous</div>
+                        <div class="filter-pill" onclick="setFilter('Informatique', this)">Informatique</div>
+                        <div class="filter-pill" onclick="setFilter('Bricolage', this)">Bricolage</div>
+                        <div class="filter-pill" onclick="setFilter('Cuisine', this)">Cuisine</div>
+                        <div class="filter-pill" onclick="setFilter('Transport', this)">Transport</div>
+                        <div class="filter-pill" onclick="setFilter('Administratif', this)">Administratif</div>
+                        <div class="filter-pill" onclick="setFilter('Jardinage', this)">Jardinage</div>
+                        <div class="filter-pill" onclick="setFilter('Soutien scolaire', this)">Soutien scolaire</div>
+                    </div>
+                    <div class="cards-list" id="cards-list"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN: DETAIL -->
+            <div class="screen" id="screen-detail" style="padding-bottom:0;">
+                <div class="screen-pad">
+                    <div id="detail-content"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN: PUBLIER -->
+            <div class="screen" id="screen-publier">
+                <div class="screen-pad">
+                    <div class="screen-title">Publier</div>
+                    <div class="publish-choices">
+                        <div class="publish-choice demand active" onclick="setPublishType('demand', this)">
+                            <svg viewBox="0 0 28 28">
+                                <path d="M14 6v16M7 13l7 7 7-7" />
+                            </svg>
+                            <div class="publish-choice-title">Je demande</div>
+                            <div class="publish-choice-sub">J'ai besoin d'aide</div>
+                        </div>
+                        <div class="publish-choice offer" onclick="setPublishType('offer', this)">
+                            <svg viewBox="0 0 28 28">
+                                <path d="M14 22V6M7 15l7-7 7 7" />
+                            </svg>
+                            <div class="publish-choice-title">Je propose</div>
+                            <div class="publish-choice-sub">Je peux aider</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">De quoi s'agit-il ?</label>
+                        <input class="form-input" type="text" placeholder="Ex : Aide pour configurer mon WiFi"
+                            id="pub-title">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" placeholder="Décris ta demande en quelques lignes..."
+                            id="pub-desc"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Catégorie</label>
+                        <div class="filters" style="margin-bottom:0">
+                            <div class="filter-pill active" onclick="setPubCat('Informatique', this)">Informatique</div>
+                            <div class="filter-pill" onclick="setPubCat('Bricolage', this)">Bricolage</div>
+                            <div class="filter-pill" onclick="setPubCat('Cuisine', this)">Cuisine</div>
+                            <div class="filter-pill" onclick="setPubCat('Transport', this)">Transport</div>
+                            <div class="filter-pill" onclick="setPubCat('Jardinage', this)">Jardinage</div>
+                            <div class="filter-pill" onclick="setPubCat('Administratif', this)">Administratif</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ondes proposées</label>
+                        <div class="form-stepper">
+                            <button class="stepper-btn" onclick="changeWaves(-1)">−</button>
+                            <div>
+                                <span class="stepper-val" id="stepper-val">3</span>
+                                <span class="stepper-unit"> ondes</span>
+                            </div>
+                            <button class="stepper-btn" onclick="changeWaves(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Disponibilités</label>
+                        <input class="form-input" type="text" placeholder="Ex : Week-ends, soirs en semaine..."
+                            id="pub-dispo">
+                    </div>
+                    <button class="btn-primary-full" style="position:static;margin-top:8px"
+                        onclick="submitPost()">Publier</button>
+                </div>
+            </div>
+
+            <!-- SCREEN: MISSIONS -->
+            <div class="screen" id="screen-missions">
+                <div class="screen-pad">
+                    <div class="screen-title">Mes <em>missions</em></div>
+                    <div class="sub-tabs">
+                        <div class="sub-tab active" onclick="setMissionTab('ongoing', this)">En cours</div>
+                        <div class="sub-tab" onclick="setMissionTab('done', this)">Terminées</div>
+                    </div>
+                    <div id="missions-list"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN: OFFRES -->
+            <div class="screen" id="screen-offres">
+                <div class="screen-pad">
+                    <div class="screen-title">Mes <em>offres</em></div>
+                    <div id="offres-list"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN: PROFIL -->
+            <div class="screen" id="screen-profil">
+                <div class="profile-top">
+                    <div class="avatar avatar-lg">R</div>
+                    <div class="profile-name">Robin</div>
+                    <div class="profile-city">Condé-en-normandie, Normandie</div>
+                </div>
+                <div class="waves-block">
+                    <div class="waves-block-icon">
+                        <div class="d"></div>
+                        <div class="w w1"></div>
+                        <div class="w w2"></div>
+                        <div class="w w3"></div>
+                    </div>
+                    <div>
+                        <div class="waves-main" id="profile-waves">12 ondes disponibles</div>
+                        <div class="waves-sub">34 ondes données · 22 ondes reçues</div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="section-title">Fiabilité</div>
+                    <div class="badge-reliable" style="display:inline-flex">✓ Fiable · 18 missions</div>
+                </div>
+                <div class="profile-section">
+                    <div class="section-title">Mes compétences</div>
+                    <div class="pills-wrap">
+                        <span class="skill-pill">Informatique</span>
+                        <span class="skill-pill">Cuisine</span>
+                        <span class="skill-pill">Anglais</span>
+                        <span class="skill-pill">Photo</span>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="section-title">Mes besoins</div>
+                    <div class="pills-wrap">
+                        <span class="need-pill">Bricolage</span>
+                        <span class="need-pill">Administratif</span>
+                        <span class="need-pill">Jardinage</span>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="section-title">Historique</div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-dot plus"></div>
+                            <div class="history-info">
+                                <div class="history-title">Aide configuration imprimante</div>
+                                <div class="history-date">Il y a 2 jours</div>
+                            </div>
+                            <div class="history-val plus">+3</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-dot minus"></div>
+                            <div class="history-info">
+                                <div class="history-title">Cours de cuisine italienne</div>
+                                <div class="history-date">Il y a 5 jours</div>
+                            </div>
+                            <div class="history-val minus">−2</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-dot plus"></div>
+                            <div class="history-info">
+                                <div class="history-title">Traduction lettre administrative</div>
+                                <div class="history-date">Il y a 1 semaine</div>
+                            </div>
+                            <div class="history-val plus">+4</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-dot minus"></div>
+                            <div class="history-info">
+                                <div class="history-title">Transport médical urgence</div>
+                                <div class="history-date">Il y a 2 semaines</div>
+                            </div>
+                            <div class="history-val minus">−3</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-ghost-full">Modifier mon profil</button>
+                <button class="btn-ghost-full" onclick="navigate('about')">À propos de nous</button>
+                <div style="height:20px"></div>
+            </div>
+
+            <!-- SCREEN: ABOUT -->
+            <div class="screen" id="screen-about">
+                <div class="screen-pad">
+                    <div class="back-btn" onclick="goBack()">
+                        <svg width="20" height="20" stroke="var(--forest)" fill="none" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                        Retour
+                    </div>
+                    <div class="screen-title">À propos de <em>nous</em></div>
+                    <div class="sub-tabs">
+                        <div class="sub-tab active" onclick="setAboutTab('presentation', this)">Présentation de
+                            l'association</div>
+                        <div class="sub-tab" onclick="setAboutTab('engagements', this)">Nos engagements</div>
+                    </div>
+                    <div id="about-presentation" class="about-section active">
+                        <div class="sub-tabs sub-sub-tabs">
+                            <div class="sub-tab active" onclick="setSubTab('qui', this)">Qui sommes nous ?</div>
+                            <div class="sub-tab" onclick="setSubTab('vocation', this)">Notre vocation</div>
+                        </div>
+                        <div id="content-qui" class="about-content active">
+                            <p class="style-title">Qui sommes-nous ?</p>
+                            <p> Nom de domaine : Echo <br>
+                                Forme juridique : Article 2 de la loi du 1er juillet 1901. <br>
+                                Date de création : Janvier 2026 <br>
+                                Objet social : Faciliter l'entraide locale et renforcer les liens sociaux à travers une
+                                plateforme de mise en relation entre personnes offrant et recherchant de l'aide pour des
+                                tâches du quotidien. <br>
+                            </p>
+                        </div>
+                        <div id="content-vocation" class="about-content">
+                            <p class="style-title">Notre vocation</p>
+                            <p>1. État des lieux (constat)<br>
+                                Aujourd’hui, nous constatons que :<br>
+                                <br>
+                                De nombreuses problématiques persistent dans notre société, notamment :<br>
+                                - des inégalités sociales et un manque d’accès à certaines ressources essentielles<br>
+                                (éducation, information, accompagnement, etc.)<br>
+                                - un sentiment d’isolement ou d’abandon chez certaines populations<br>
+                                - un manque de sensibilisation ou d’engagement autour de causes importantes<br>
+                                Certaines situations sont particulièrement révoltantes, comme :<br>
+                                - l’injustice face aux opportunités<br>
+                                - l’indifférence face à des situations de détresse<br>
+                                - le manque de solutions concrètes et accessibles<br>
+                                Ces constats mettent en évidence un besoin urgent d’agir de manière collective et
+                                solidaire.<br>
+                                <br>
+                                2. Ce qui nous révolte<br>
+                                Nous sommes profondément touchés et révoltés par :<br>
+                                <br>
+                                - l’inaction face à des problèmes pourtant connus<br>
+                                - les inégalités persistantes qui empêchent certains de s’épanouir<br>
+                                - le manque de structures ou d’initiatives locales pour accompagner efficacement les personnes concernées<br>
+                                <br>
+                                3. Ce que nous voulons résoudre<br>
+                                Notre association souhaite :<br>
+                                <br>
+                                - apporter des solutions concrètes et durables aux problématiques identifiées<br>
+                                - créer du lien social et rompre l’isolement<br>
+                                - favoriser l’égalité des chances<br>
+                                - sensibiliser et mobiliser autour des enjeux qui nous tiennent à cœur<br>
+                                <br>
+                                4. Buts de l’association<br>
+                                Les objectifs principaux de l’association sont :<br>
+                                <br>
+                                - Aider : proposer un accompagnement adapté aux personnes dans le besoin<br>
+                                - Agir : mettre en place des actions concrètes sur le terrain<br>
+                                - Sensibiliser : informer et éveiller les consciences<br>
+                                - Fédérer : rassembler des personnes autour d’un projet commun et solidaire<br>
+                                - Innover : développer de nouvelles solutions face aux problématiques actuelles</p>
+                        </div>
+                    </div>
+                    <div id="about-engagements" class="about-section">
+                        <div class="sub-tabs sub-sub-tabs">
+                            <div class="sub-tab active" onclick="setSubTab('actions', this)">Nos actions</div>
+                            <div class="sub-tab" onclick="setSubTab('pourquoi', this)">Pourquoi s'engager ?</div>
+                        </div>
+                        <div id="content-actions" class="about-content active">
+                            <p class="style-title">Activités principales</p>
+                            <p>Développement et maintenance de la plateforme, animation de la communauté, organisation
+                                d'événements locaux, partenariats avec des associations et collectivités locales. <br>
+                            </p>
+                            <p>Déjà fais:<br>
+
+                                -Visite solidaire (démunis, personne-âgés...).<br>
+
+                                -Atelier de partage (professionnel bénévole montrant leur savoir faire).<br>
+
+                                -Création de lien social via les échanges.<br>
+
+                                A faire:<br>
+
+                                -Création de lieu de partage (jardin collectif).<br>
+
+                                -Ajout d'une IA sur le site pour améliorer l'efficacité et la compréhension du site<br>
+                                associatif.
+
+                                -Création d'une partie Urgence sur le site pour mettre en avant les vrais urgences</p>
+                        </div>
+                        <div id="content-pourquoi" class="about-content">
+                            <p class="style-title">Pourquoi installer notre application ?</p>
+                            <p>Installer notre application permet d’aider des gens tout en se faisant aidé en retours.
+                                <br>
+                                Cela vous permetteras de faire une bonne action avec des compétence que vous maitrisez
+                                et d’etre aidé quand vous n’avez pas les capacités de réaliser quelque chose. <br>
+                                Pour ca vous vous inscrivez sur votre appareil et vous recevez des points, puis vous
+                                accepter des missions qui vous rapporterons des points. <br>
+                                Avec ces points vous pouvez faire des demande au gens en leur proposant des points. <br>
+                                Par exemple si vous êtes fort en maths et nul en bricolage, vous pouvez proposé vos
+                                services pour aidé des enfants à faire leur devoir pour 5 points, et plus tard si vous
+                                ne trouvez pas le moyen de monter une armoire ikéa vous pourrez vous faire aidé en
+                                retours en proposant de donner 3 points à celui qui vous aidera.<br>
+                                Et avec ca vous pouvez faire les choses que vous aimez et vous débarrasser des choses
+                                que vous n’aimez pas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /screens -->
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="nav-item active" id="nav-fil" onclick="navigate('fil')">
+                <div class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="2.5" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="10" />
+                    </svg>
+                </div>
+                <span class="nav-label">Fil</span>
+            </div>
+            <div class="nav-item" id="nav-missions" onclick="navigate('missions')">
+                <div class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <rect x="5" y="3" width="14" height="18" rx="3" />
+                        <line x1="9" y1="9" x2="15" y2="9" />
+                        <line x1="9" y1="13" x2="15" y2="13" />
+                        <line x1="9" y1="17" x2="12" y2="17" />
+                    </svg>
+                </div>
+                <span class="nav-label">Missions</span>
+            </div>
+            <div class="nav-publish" onclick="navigate('publier')">
+                <div class="nav-publish-btn" id="nav-publish-btn">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                        <line x1="11" y1="5" x2="11" y2="17" />
+                        <line x1="5" y1="11" x2="17" y2="11" />
+                    </svg>
+                </div>
+                <span class="nav-label" style="color:var(--forest);font-weight:500">Publier</span>
+            </div>
+            <div class="nav-item" id="nav-offres" onclick="navigate('offres')">
+                <div class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
+                    </svg>
+                </div>
+                <span class="nav-label">Offres</span>
+            </div>
+            <div class="nav-item" id="nav-profil" onclick="navigate('profil')">
+                <div class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                </div>
+                <span class="nav-label">Profil</span>
+            </div>
+        </nav>
+
+    </div><!-- /app -->
+
+    <script>
+        // ── DATA ──────────────────────────────
+        const demandes = [
+            { id: 1, cat: 'Informatique', waves: 3, title: 'Configurer mon imprimante WiFi', desc: 'Mon imprimante HP n\'arrive pas à se connecter depuis mon Mac. Une heure suffirait.', name: 'Martine', city: 'Fécamp', initiale: 'M', missions: 14, reliable: true, dispo: 'Week-ends', full: 'Je viens de passer à macOS Ventura et depuis mon imprimante HP Envy 6020 ne se détecte plus sur le réseau WiFi. J\'ai essayé de réinstaller les pilotes mais sans succès. Quelqu\'un avec des connaissances en réseau ou en matériel Apple pourrait vraiment m\'aider.' },
+            { id: 2, cat: 'Jardinage', waves: 2, title: 'Tailler mes rosiers avant l\'hiver', desc: 'J\'ai 6 rosiers dans mon jardin que je ne sais pas tailler correctement depuis la mort de mon mari.', name: 'Lucette', city: 'Étretat', initiale: 'L', missions: 7, reliable: true, dispo: 'Mardi et jeudi matin', full: 'Six rosiers anciens plantés il y a 30 ans par mon mari. Je manque de force et de connaissance pour les tailler correctement. Ce serait une demi-journée environ, et je vous offrirai le café et un bon repas en échange bien sûr.' },
+            { id: 3, cat: 'Administratif', waves: 4, title: 'Aide pour ma déclaration d\'impôts', desc: 'Je suis auto-entrepreneur depuis peu et je ne comprends rien au formulaire 2042-C-PRO.', name: 'Julien', city: 'Le Havre', initiale: 'J', missions: 3, reliable: false, dispo: 'En semaine le soir', full: 'Première année en tant qu\'auto-entrepreneur, je suis complètement perdu avec les cases à remplir pour les BIC/BNC. Besoin de quelqu\'un qui s\'y connaît en comptabilité ou qui a déjà rempli ce formulaire. 1h devrait suffire en visio ou en présentiel.' },
+            { id: 4, cat: 'Transport', waves: 2, title: 'Accompagnement hôpital Rouen', desc: 'Je dois aller à un rendez-vous à l\'hôpital Charles-Nicolle le 18 janvier, je n\'ai pas de voiture.', name: 'Bernard', city: 'Yvetot', initiale: 'B', missions: 22, reliable: true, dispo: '18 janvier matin', full: 'Rendez-vous de contrôle cardiologique à l\'hôpital Charles-Nicolle de Rouen le 18 janvier à 9h. Je n\'ai pas le permis et les transports en commun sont trop fatigants pour moi. Aller-retour environ 3h au total. Je peux participer aux frais d\'essence.' },
+            { id: 5, cat: 'Soutien scolaire', waves: 3, title: 'Cours de maths niveau 3ème', desc: 'Mon fils de 14 ans est en difficulté en algèbre. Il prépare son brevet en juin.', name: 'Amira', city: 'Dieppe', initiale: 'A', missions: 9, reliable: true, dispo: 'Mercredi et week-end', full: 'Thomas a des difficultés notamment sur les équations du second degré et les fonctions. Il est motivé mais a besoin d\'un suivi régulier. Idéalement 1h par semaine jusqu\'au brevet en juin. Présentiel de préférence.' },
+            { id: 6, cat: 'Cuisine', waves: 2, title: 'Apprendre à faire des conserves maison', desc: 'Je voudrais apprendre à faire des confitures et conserves avec mes légumes du jardin.', name: 'Élodie', city: 'Fécamp', initiale: 'É', missions: 11, reliable: true, dispo: 'Samedi matin', full: 'J\'ai un potager bien fourni et j\'aimerais apprendre à faire des conserves maison (tomates, haricots, confitures). Je n\'y connais rien question stérilisation et conservation. Quelqu\'un de patient qui pourrait m\'apprendre lors d\'une session chez moi serait parfait.' },
+            { id: 7, cat: 'Bricolage', waves: 5, title: 'Monter ma bibliothèque Billy IKEA', desc: '5 étagères Billy à assembler dans mon salon, j\'ai tout le matériel mais pas d\'aide.', name: 'Noé', city: 'Fécamp', initiale: 'N', missions: 1, reliable: false, dispo: 'Ce week-end', full: 'Cinq bibliothèques Billy à assembler et fixer au mur. Tout le matériel est fourni. Deux personnes ce serait l\'idéal. Comptez environ 3 heures. Je prépare le repas en échange.' },
+        ];
+
+        const missions = {
+            ongoing: [
+                { id: 1, title: 'Cours de maths niveau 3ème', cat: 'Soutien scolaire', waves: 3, status: 'ongoing' },
+                { id: 2, title: 'Aide déclaration impôts', cat: 'Administratif', waves: 4, status: 'pending' },
+            ],
+            done: [
+                { id: 3, title: 'Configuration imprimante WiFi', cat: 'Informatique', waves: 3, status: 'done' },
+                { id: 4, title: 'Accompagnement médical', cat: 'Transport', waves: 2, status: 'done' },
+                { id: 5, title: 'Tailler les rosiers de Lucette', cat: 'Jardinage', waves: 2, status: 'done' },
+            ]
+        };
+
+        const mesOffres = [];
+
+        // ── STATE ─────────────────────────────
+        let currentScreen = 'fil';
+        let prevScreen = 'fil';
+        let currentFilter = 'Tous';
+        let currentWaves = 12;
+        let stepperVal = 3;
+        let pubCat = 'Informatique';
+        let pubType = 'demand';
+        let missionTab = 'ongoing';
+        let aboutTab = 'presentation';
+        let subTab = 'qui';
+
+        // ── SPLASH ────────────────────────────
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                renderCards(demandes);
+                renderMissions();
+                renderOffres();
+                const splash = document.getElementById('splash');
+                splash.classList.add('hide');
+                setTimeout(() => splash.style.display = 'none', 600);
+            }, 3000);
+        });
+
+        // ── NAVIGATION ────────────────────────
+        function navigate(screen) {
+            if (screen === currentScreen && screen !== 'detail') return;
+            prevScreen = currentScreen;
+
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            const target = document.getElementById('screen-' + screen);
+            if (target) {
+                target.classList.add('active');
+                target.scrollTop = 0;
+            }
+
+            const navEl = document.getElementById('nav-' + screen);
+            if (navEl) navEl.classList.add('active');
+
+            currentScreen = screen;
+
+            // Update publish btn appearance
+            const publishBtn = document.getElementById('nav-publish-btn');
+            if (screen === 'publier') {
+                publishBtn.style.background = 'var(--ink)';
+            } else {
+                publishBtn.style.background = 'var(--forest)';
+            }
+        }
+
+        function goBack() {
+            navigate(prevScreen === 'detail' ? 'fil' : prevScreen);
+        }
+
+        // ── CARDS ─────────────────────────────
+        function renderCards(data) {
+            const list = document.getElementById('cards-list');
+            if (!data.length) {
+                list.innerHTML = `<div class="empty-state"><div class="empty-text">Aucune demande trouvée dans cette catégorie.</div></div>`;
+                return;
+            }
+            list.innerHTML = data.map(d => {
+                const action = d.owner === 'Robin'
+                    ? '<span style="color: var(--sand); font-size: 12px; font-weight: 500;">Ma demande</span>'
+                    : `<button class="btn-help" onclick="helpClick(event, ${d.id})">Je peux aider</button>`;
+                return `
+    <div class="demand-card" onclick="openDetail(${d.id})">
+      <div class="card-top">
+        <span class="cat-tag">${d.cat}</span>
+        <span class="waves-badge">${d.waves} onde${d.waves > 1 ? 's' : ''}</span>
+      </div>
+      <div class="card-title">${d.title}</div>
+      <div class="card-desc">${d.desc}</div>
+      <div class="card-bottom">
+        <div class="card-user">
+          <div class="avatar avatar-sm">${d.initiale}</div>
+          <div class="card-user-info">
+            <span class="card-user-name">${d.name}</span>
+            <span class="card-user-city">${d.city}</span>
+          </div>
+        </div>
+        ${action}
+      </div>
+    </div>
+  `;
+            }).join('');
+        }
+
+        function filterCards() {
+            const q = document.getElementById('search-input').value.toLowerCase();
+            let filtered = demandes;
+            if (currentFilter !== 'Tous') filtered = filtered.filter(d => d.cat === currentFilter);
+            if (q) filtered = filtered.filter(d => d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q));
+            renderCards(filtered);
+        }
+
+        function setFilter(cat, el) {
+            currentFilter = cat;
+            document.querySelectorAll('#filters .filter-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            filterCards();
+        }
+
+        // ── DETAIL ────────────────────────────
+        function openDetail(id) {
+            const d = demandes.find(x => x.id === id) || mesOffres.find(x => x.id === id);
+            if (!d) return;
+            const content = document.getElementById('detail-content');
+            const isOwner = d.owner === 'Robin';
+            const buttonText = isOwner ? "C'est ta demande" : 'Proposer mon aide';
+            const buttonDisabled = isOwner ? 'disabled' : '';
+            const buttonAction = isOwner ? '' : `onclick="acceptHelp(${d.id}, ${d.waves})"`;
+
+            content.innerHTML = `
+    <div style="display:flex; flex-direction:column; height:100%">
+      <div style="flex:1; overflow-y:auto; padding:16px 20px; padding-bottom:16px">
+        <div class="back-btn" onclick="goBack()">
+          <svg viewBox="0 0 20 20">
+            <polyline points="13,4 7,10 13,16" />
+          </svg>
+          Retour
+        </div>
+        <div class="detail-header">
+          <div class="detail-tags">
+            <span class="cat-tag">${d.cat}</span>
+            <span class="waves-badge">${d.waves} onde${d.waves > 1 ? 's' : ''}</span>
+          </div>
+          <div class="detail-title">${d.title}</div>
+          <div class="detail-desc">${d.full}</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-title">Demandé par</div>
+          <div class="detail-user-row">
+            <div class="avatar avatar-md">${d.initiale}</div>
+            <div class="detail-user-info">
+              <div class="detail-user-name">${d.name}</div>
+              ${d.reliable ? '<div class="badge-reliable">✓ Fiable</div>' : ''}
+              <div class="detail-missions">${d.missions} missions réalisées</div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-title">Informations pratiques</div>
+          <div class="detail-info-row">
+            <svg viewBox="0 0 16 16"><path d="M8 2C5.8 2 4 3.8 4 6c0 3 4 8 4 8s4-5 4-8c0-2.2-1.8-4-4-4z"/><circle cx="8" cy="6" r="1.5"/></svg>
+            <span>${d.city}</span>
+          </div>
+          <div class="detail-info-row">
+            <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><polyline points="8,5 8,8 10,10"/></svg>
+            <span>${d.dispo}</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding:16px 20px; padding-bottom:calc(72px + 16px + env(safe-area-inset-bottom,0px)); background:linear-gradient(to bottom, transparent, #F2EDE6 30%)">
+        <button class="btn-primary-full" ${buttonAction} ${buttonDisabled}>${buttonText}</button>
+      </div>
+    </div>
+  `;
+            navigate('detail');
+        }
+
+        function helpClick(e, id) {
+            e.stopPropagation();
+            openDetail(id);
+        }
+
+        function acceptHelp(id, waves) {
+            // Avoid duplicate assignment for same demande
+            if (missions.ongoing.some(m => m.sourceId === id) || missions.done.some(m => m.sourceId === id)) {
+                return;
+            }
+            showValidation('Mission prise en charge\nValidation nécessaire pour gagner les ondes');
+            missions.ongoing.unshift({
+                id: Date.now(),
+                sourceId: id,
+                title: demandes.find(d => d.id === id)?.title || 'Mission',
+                cat: demandes.find(d => d.id === id)?.cat || '',
+                waves,
+                status: 'ongoing'
+            });
+            setTimeout(() => { navigate('missions'); renderMissions(); }, 2200);
+        }
+
+        // ── MISSIONS ──────────────────────────
+        function renderMissions() {
+            const list = document.getElementById('missions-list');
+            const data = missions[missionTab];
+            if (!data.length) {
+                list.innerHTML = `<div class="empty-state"><div class="empty-text">Aucune mission ici pour l'instant.</div></div>`;
+                return;
+            }
+            list.innerHTML = data.map(m => {
+                const statusMap = { pending: ['En attente', 'status-pending'], ongoing: ['En cours', 'status-ongoing'], done: ['Validée', 'status-done'], dispute: ['Litige', 'status-dispute'] };
+                const [label, cls] = statusMap[m.status] || ['—', ''];
+                return `
+      <div class="mission-card">
+        <div class="mission-top">
+          <div class="mission-title">${m.title}</div>
+          <span class="status-pill ${cls}">${label}</span>
+        </div>
+        <div class="mission-meta">${m.cat} · ${m.waves} onde${m.waves > 1 ? 's' : ''}</div>
+        ${m.status === 'ongoing' ? `<button class="btn-validate" onclick="validateMission(${m.id}, ${m.waves})">Valider la mission</button>` : ''}
+      </div>
+    `;
+            }).join('');
+        }
+
+        function setMissionTab(tab, el) {
+            missionTab = tab;
+            document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            renderMissions();
+        }
+
+        // ── ABOUT ─────────────────────────────
+        function setAboutTab(tab, el) {
+            aboutTab = tab;
+            document.querySelectorAll('#screen-about .sub-tabs:not(.sub-sub-tabs) .sub-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.querySelectorAll('.about-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('about-' + tab).classList.add('active');
+            // Reset sub-tab to first
+            if (tab === 'presentation') {
+                subTab = 'qui';
+                document.querySelectorAll('#about-presentation .sub-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('#about-presentation .sub-tab').classList.add('active');
+                document.querySelectorAll('#about-presentation .about-content').forEach(c => c.classList.remove('active'));
+                document.getElementById('content-qui').classList.add('active');
+            } else {
+                subTab = 'actions';
+                document.querySelectorAll('#about-engagements .sub-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('#about-engagements .sub-tab').classList.add('active');
+                document.querySelectorAll('#about-engagements .about-content').forEach(c => c.classList.remove('active'));
+                document.getElementById('content-actions').classList.add('active');
+            }
+        }
+
+        function setSubTab(tab, el) {
+            subTab = tab;
+            const parent = el.closest('.about-section');
+            parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            parent.querySelectorAll('.about-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('content-' + tab).classList.add('active');
+        }
+
+        function renderOffres() {
+            const list = document.getElementById('offres-list');
+            if (!mesOffres.length) {
+                list.innerHTML = `<div class="empty-state"><div class="empty-text">Aucune offre publiée pour l'instant.</div></div>`;
+                return;
+            }
+            list.innerHTML = mesOffres.map(d => `
+                <div class="demand-card" onclick="openDetail(${d.id})">
+                    <div class="card-top">
+                        <span class="cat-tag">${d.cat}</span>
+                        <span class="waves-badge">${d.waves} onde${d.waves > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="card-title">${d.title}</div>
+                    <div class="card-desc">${d.desc}</div>
+                    <div class="card-bottom">
+                        <div class="card-user">
+                            <div class="avatar avatar-sm">${d.initiale}</div>
+                            <div class="card-user-info">
+                                <span class="card-user-name">${d.name}</span>
+                                <span class="card-user-city">${d.city}</span>
+                            </div>
+                        </div>
+                        <span style="color: var(--sand); font-size: 12px; font-weight: 500;">Offre</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function validateMission(id, waves) {
+            showValidation(`+${waves} ondes reçues`);
+            currentWaves += waves;
+            updateWavesDisplay();
+            const idx = missions.ongoing.findIndex(x => x.id === id);
+            if (idx >= 0) {
+                const [m] = missions.ongoing.splice(idx, 1);
+                m.status = 'done';
+                missions.done.unshift(m);
+            }
+            setTimeout(() => renderMissions(), 2200);
+        }
+
+        // ── PUBLISH ───────────────────────────
+        function setPublishType(type, el) {
+            pubType = type;
+            document.querySelectorAll('.publish-choice').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function setPubCat(cat, el) {
+            pubCat = cat;
+            document.querySelectorAll('#screen-publier .filters .filter-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function changeWaves(delta) {
+            stepperVal = Math.max(1, Math.min(10, stepperVal + delta));
+            document.getElementById('stepper-val').textContent = stepperVal;
+        }
+
+        function submitPost() {
+            const title = document.getElementById('pub-title').value.trim();
+            const desc = document.getElementById('pub-desc').value.trim();
+            if (!title || !desc) {
+                alert('Merci de remplir le titre et la description.');
+                return;
+            }
+            if (pubType === 'demand' && currentWaves < stepperVal) {
+                alert('Tu n\'as pas assez d\'ondes pour cette demande.');
+                return;
+            }
+            const newCard = {
+                id: Date.now(),
+                cat: pubCat,
+                waves: stepperVal,
+                title,
+                desc,
+                name: 'Robin',
+                city: 'Condé-en-Normandie',
+                initiale: 'R',
+                missions: 18,
+                reliable: true,
+                dispo: document.getElementById('pub-dispo').value || 'À convenir',
+                full: desc,
+                owner: 'Robin'
+            };
+            if (pubType === 'demand') {
+                demandes.unshift(newCard);
+                currentWaves -= stepperVal;
+            } else {
+                mesOffres.unshift(newCard);
+            }
+            updateWavesDisplay();
+            document.getElementById('pub-title').value = '';
+            document.getElementById('pub-desc').value = '';
+            document.getElementById('pub-dispo').value = '';
+            showValidation(pubType === 'demand' ? 'Demande publiée !' : 'Offre publiée !');
+            setTimeout(() => {
+                if (pubType === 'demand') {
+                    navigate('fil');
+                    filterCards();
+                } else {
+                    navigate('offres');
+                    renderOffres();
+                }
+            }, 2200);
+        }
+
+        // ── UTILS ─────────────────────────────
+        function showValidation(msg) {
+            const overlay = document.getElementById('validate-overlay');
+            document.getElementById('validate-msg').textContent = msg;
+            overlay.classList.add('show');
+            // Restart ring animations
+            overlay.querySelectorAll('.validate-ring').forEach(r => {
+                r.style.animation = 'none';
+                r.offsetHeight;
+                r.style.animation = '';
+            });
+            setTimeout(() => overlay.classList.remove('show'), 2000);
+        }
+
+        function updateWavesDisplay() {
+            document.getElementById('waves-count').textContent = currentWaves + ' ondes';
+            document.getElementById('profile-waves').textContent = currentWaves + ' ondes disponibles';
+        }
+
+        function showWalletInfo() {
+            alert(`💧 Ton portefeuille d'ondes\n\n${currentWaves} ondes disponibles\n34 ondes données au total\n22 ondes reçues au total\n\nChaque heure d'aide = 1 onde.`);
+        }
+    </script>
+</body>
+
+</html>
